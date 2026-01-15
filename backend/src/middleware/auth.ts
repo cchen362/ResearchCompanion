@@ -1,18 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { authService } from '../services/auth.service.js';
 
-// Extend Express Request type to include user
-declare global {
-  namespace Express {
-    interface Request {
-      user?: {
-        userId: string;
-        email: string;
-      };
-    }
-  }
-}
-
 /**
  * Middleware to authenticate requests using JWT token
  */
@@ -48,7 +36,8 @@ export async function authenticate(
 
     // Attach user info to request
     req.user = {
-      userId: payload.userId,
+      id: payload.userId,
+      userId: payload.userId, // For backward compatibility
       email: payload.email,
     };
 
@@ -80,7 +69,8 @@ export async function optionalAuthenticate(
 
       if (payload) {
         req.user = {
-          userId: payload.userId,
+          id: payload.userId,
+          userId: payload.userId, // For backward compatibility
           email: payload.email,
         };
       }
