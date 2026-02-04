@@ -30,16 +30,18 @@ interface SourceDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   findings: ResearchFinding[];
-  selectedThemeId?: string;
-  themeName?: string;
+  // Renamed: selectedThemeId → selectedDigestThemeId (DigestTheme, not UI theme)
+  selectedDigestThemeId?: string;
+  // Renamed: themeName → digestThemeName (DigestTheme title, not UI theme)
+  digestThemeName?: string;
 }
 
 export function SourceDrawer({
   isOpen,
   onClose,
   findings,
-  selectedThemeId,
-  themeName
+  selectedDigestThemeId,
+  digestThemeName
 }: SourceDrawerProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState<string>('all');
@@ -156,9 +158,9 @@ export function SourceDrawer({
         <SheetHeader>
           <SheetTitle>
             Research Sources
-            {themeName && (
+            {digestThemeName && (
               <span className="text-muted-foreground font-normal ml-2">
-                for "{themeName}"
+                for "{digestThemeName}"
               </span>
             )}
           </SheetTitle>
