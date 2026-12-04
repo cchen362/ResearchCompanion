@@ -8,8 +8,8 @@ echo ""
 
 # Check if .env file exists
 if [ ! -f .env ]; then
-    echo "📝 Creating .env file from .env.docker..."
-    cp .env.docker .env
+    echo "📝 Creating .env file from .env.docker.template..."
+    cp .env.docker.template .env
     echo "⚠️  Please update the API keys in .env file with your actual keys!"
     echo ""
 fi

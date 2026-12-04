@@ -4,7 +4,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 // Database configuration
-const connectionString = process.env.DATABASE_URL || 'postgresql://meduser:REDACTED-DB-PASSWORD@localhost:5432/medcompanion';
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error('DATABASE_URL is not set. Put the PostgreSQL connection string in .env.');
+}
 // Check if sslmode=disable is in the connection string
 const sslDisabled = connectionString.includes('sslmode=disable');
 const useSSL = !sslDisabled && process.env.DB_SSL !== 'false' && process.env.NODE_ENV === 'production';

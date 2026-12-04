@@ -7,8 +7,8 @@ echo.
 
 REM Check if .env file exists
 if not exist .env (
-    echo Creating .env file from .env.docker...
-    copy .env.docker .env
+    echo Creating .env file from .env.docker.template...
+    copy .env.docker.template .env
     echo Please update the API keys in .env file with your actual keys!
     echo.
 )

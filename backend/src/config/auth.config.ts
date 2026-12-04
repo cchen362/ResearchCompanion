@@ -1,6 +1,11 @@
+const jwtSecret = process.env.JWT_SECRET;
+if (!jwtSecret) {
+  throw new Error('JWT_SECRET is not set. Generate one with `openssl rand -hex 48` and put it in .env.');
+}
+
 export const authConfig = {
   jwt: {
-    secret: process.env.JWT_SECRET || 'REDACTED-JWT-SECRET',
+    secret: jwtSecret,
     expiresIn: '30d', // Token expires in 30 days
   },
   bcrypt: {
